@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Personal y Nómina | Documentación Oficial — LiebeBlack Systems</title>
+    <meta name="description" content="Portal oficial de documentación del Sistema de Gestión de Personal y Nómina de LiebeBlack Systems. Lector integrado de Markdown, tesis académica, informes académicos, cliente Android con sincronización offline y búsqueda instantánea, sin dependencias externas.">
+    <meta name="keywords" content="sistema de gestion personal, nomina, instituciones educativas, python, sqlalchemy, customtkinter, android, kotlin, sincronizacion offline, tesis academica">
+    <meta name="author" content="LiebeBlack Systems">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Sistema de Gestión de Personal y Nómina | Documentación Oficial">
+    <meta property="og:description" content="Portal oficial de documentación del Sistema de Gestión de Personal y Nómina de LiebeBlack Systems. Lector integrado de Markdown, tesis académica, informes académicos y búsqueda instantánea.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://liebeblack.github.io/SDEP_CPP5/docs/">
+    <meta property="og:site_name" content="SDEP — LiebeBlack Systems">
+    <meta property="og:locale" content="es_VE">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sistema de Gestión de Personal y Nómina | Documentación Oficial">
+    <meta name="twitter:description" content="Portal oficial de documentación del Sistema de Gestión de Personal y Nómina de LiebeBlack Systems.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◆</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Typography: system fonts only, no third-party requests (works offline) -->
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css?v=81ff81c1">
+</head>
+<body>
+
+    <!-- ======================================================================
+         GLOBAL HEADER / NAVIGATION
+         ====================================================================== -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#inicio" class="brand" aria-label="SDEP Inicio">
+                <span class="brand-icon">◆</span>
+                <span class="brand-name brand-name-full">Sistema de Gestión de Personal</span>
+                <span class="brand-name brand-name-short">SDEP</span>
+                <span class="brand-badge">v3.0.1</span>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#software" class="nav-link">Software</a>
+                <a href="#arquitectura" class="nav-link">Arquitectura</a>
+                <a href="#plataformas" class="nav-link">Plataformas</a>
+                <a href="#catalogo" class="nav-link">Documentos</a>
+                <a href="#informes" class="nav-link">Informes</a>
+                <a href="#quickstart" class="nav-link">Quickstart</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-btn mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" title="Menú">
+                    <span>☰</span>
+                </button>
+
+                <button class="search-trigger-btn" id="open-search-btn" title="Buscar documentación (Ctrl+K)">
+                    <span class="search-icon">🔍</span>
+                    <span>Buscar...</span>
+                    <kbd class="kbd-shortcut">Ctrl K</kbd>
+                </button>
+
+                <button class="icon-btn theme-toggle-btn" id="theme-toggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+                    <span class="theme-icon">◐</span>
+                </button>
+
+                <a href="https://github.com/LiebeBlack/SDEP_CPP5" target="_blank" rel="noopener noreferrer" class="github-btn" title="Ver repositorio en GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         MAIN HUB VIEW
+         ====================================================================== -->
+    <main id="home-view">
+        <div class="container">
+            <!-- Hero Section -->
+            <section id="inicio" class="hero">
+                <a href="#catalogo" class="hero-pill-link">
+                    <span class="hero-pill-dot"></span>
+                    <span>Versión 3.0.1 • <span id="hero-doc-count">21</span> documentos en el lector • 4 informes académicos • 100 % offline</span>
+                </a>
+
+                <h1 class="hero-title">
+                    Sistema Integral de <br>
+                    <span class="gradient-text">Gestión de Personal y Nómina</span>
+                </h1>
+
+                <p class="hero-description">
+                    Solución de alto rendimiento para instituciones educativas. Arquitectura modular en capas desacopladas, interfaz CustomTkinter, control documental automatizado, cliente Android con sincronización offline y la investigación académica que la respalda.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#catalogo" class="btn btn-primary">
+                        <span>Explorar Catálogo</span>
+                        <span>↓</span>
+                    </a>
+                    <button class="btn btn-secondary" id="hero-open-reader-btn" data-doc="readme">
+                        <span>📖 Abrir Lector Web</span>
+                    </button>
+                    <button class="btn btn-secondary" id="hero-search-btn">
+                        <span>🔍 Búsqueda Rápida</span>
+                        <kbd class="kbd-shortcut">Ctrl K</kbd>
+                    </button>
+                </div>
+
+                <!-- Interactive Code / Architecture Preview Box -->
+                <div class="hero-code-wrapper">
+                    <div class="hero-code-header">
+                        <div class="window-dots">
+                            <span class="window-dot red"></span>
+                            <span class="window-dot yellow"></span>
+                            <span class="window-dot green"></span>
+                        </div>
+                        <div class="hero-code-tabs">
+                            <button class="code-tab-btn active" data-tab="service">EmpleadoService.py</button>
+                            <button class="code-tab-btn" data-tab="model">Empleado.py (ORM)</button>
+                            <button class="code-tab-btn" data-tab="quickstart">Quickstart.sh</button>
+                        </div>
+                        <button class="code-copy-btn" id="hero-code-copy" title="Copiar al portapapeles">
+                            <span class="copy-icon">📋</span>
+                            <span class="copy-text">Copiar</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-code-body">
+                        <!-- Tab 1: Service -->
+                        <pre class="hero-code-snippet active" id="snippet-service"><code class="language-python">from src.services.empleado_service import EmpleadoService
+
+service = EmpleadoService(session)
+
+nuevo_empleado = service.crear_empleado({
+    "cedula": "V-20123456",
+    "nombres": "María Elena",
+    "apellidos": "Gómez",
+    "tipo_empleado": "docente",
+    "cargo": "Profesora Titular",
+    "salario_base": 850.00
+})
+
+print(f"Registrado: {nuevo_empleado.id} | ACTIVO")</code></pre>
+
+                        <!-- Tab 2: Model -->
+                        <pre class="hero-code-snippet" id="snippet-model"><code class="language-python">class Empleado(Base):
+    __tablename__ = "empleados"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    cedula = Column(String(20), unique=True, nullable=False, index=True)
+    nombres = Column(String(100), nullable=False)
+    cargo = Column(String(100), nullable=False)
+    salario_base = Column(Float, nullable=False, default=0.0)</code></pre>
+
+                        <!-- Tab 3: CLI Quickstart -->
+                        <pre class="hero-code-snippet" id="snippet-quickstart"><code class="language-bash">git clone https://github.com/LiebeBlack/SDEP_CPP5.git
+cd SDEP_CPP5
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python src/main.py</code></pre>
+                    </div>
+                </div>
+        </section>
+
+            <!-- Stats Metrics Section -->
+            <div class="stats-strip">
+                <div class="stat-box">
+                    <div class="stat-val">9</div>
+                    <div class="stat-lbl">Módulos Funcionales</div>
+                    <div class="stat-sub">Personal, nómina, contratos y ámbito académico</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-val">13</div>
+                    <div class="stat-lbl">Documentos Oficiales</div>
+                    <div class="stat-sub">En PDF, con constancias desde plantilla y recibos por lote</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-val" id="stat-docs">21</div>
+                    <div class="stat-lbl">Documentos Indexados</div>
+                    <div class="stat-sub" id="stat-docs-sub">14 de la tesis y 7 técnicos</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-val">4</div>
+                    <div class="stat-lbl">Informes Académicos</div>
+                    <div class="stat-sub">Contabilidad, socio crítico, proyecto y redes</div>
+                </div>
+            </div>
+
+            <!-- Software Features Section -->
+            <section id="software" class="section">
+                <div class="section-head">
+                    <span class="section-tag">Capacidades del Sistema</span>
+                    <h2 class="section-heading">Módulos Funcionales Completos</h2>
+                    <p class="section-subtext">Diseñado para cubrir todo el ciclo de vida del personal administrativo, obrero y docente con precisión normativa.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">👥</div>
+                        <h3 class="feature-h3">Gestión de Personal</h3>
+                        <p class="feature-p">Ficha completa del empleado: datos personales, laborales, bancarios, médicos y avatar de perfil.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="guia-usuario">Ver en Guía de Usuario →</button>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">📄</div>
+                        <h3 class="feature-h3">Gestión Documental</h3>
+                        <p class="feature-p">Digitalización de expedientes en PDF y imágenes, con avisos de vencimiento y reportes de control.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="doc-tecnica">Ver arquitectura documental →</button>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">📋</div>
+                        <h3 class="feature-h3">Incidencias y Permisos</h3>
+                        <p class="feature-p">Control de ausencias, permisos remunerados y reposos médicos con cálculo automático de días hábiles.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="guia-usuario">Ver flujo de incidencias →</button>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">💰</div>
+                        <h3 class="feature-h3">Nómina y Deducciones</h3>
+                        <p class="feature-p">Cálculo automático de pagos periódicos, retenciones legales (seguro, pensión, impuestos), bonos y recibos.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="readme">Ver detalle de nómina →</button>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">📊</div>
+                        <h3 class="feature-h3">Generación de Reportes</h3>
+                        <p class="feature-p">Trece documentos oficiales —constancias, fichas, recibos, planillas, liquidaciones y reportes—, recibos por lote en un solo PDF y listados tabulares de documentos, estudiantes, calificaciones y auditoría con pie institucional foliado; más exportación a Excel (.xlsx) y CSV.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="doc-tecnica">Ver generación PDF →</button>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">📝</div>
+                        <h3 class="feature-h3">Plantillas Propias (.md)</h3>
+                        <p class="feature-p">Se carga un documento Markdown con marcadores como <code>{{nombre}}</code>, <code>{{cedula}}</code> o <code>{{cargo}}</code>; el sistema sustituye los datos del empleado, avisa de marcadores desconocidos y emite el PDF con la fecha de emisión.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="guia-usuario">Ver campos admitidos →</button>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">📱</div>
+                        <h3 class="feature-h3">SDEP Móvil (Android)</h3>
+                        <p class="feature-p">Aplicación nativa en Kotlin con Jetpack Compose, Room y Hilt: consulta la ficha, emite constancias y herramientas PDF desde el teléfono y sincroniza al recuperar la red, con cola de salida y bandeja de conflictos.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="readme">Ver plataforma móvil →</button>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">🎓</div>
+                        <h3 class="feature-h3">Módulo Académico</h3>
+                        <p class="feature-p">Legajo de estudiantes, grados y matrículas, notas finales con autorización por token y periodos académicos con cierre bloqueante.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="guia-usuario">Ver módulos académicos →</button>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">🔒</div>
+                        <h3 class="feature-h3">Seguridad y Auditoría</h3>
+                        <p class="feature-p">Cifrado PBKDF2 de credenciales, RBAC, registro de auditoría y respaldos automatizados de base de datos.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="doc-tecnica">Ver modelo de seguridad →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Clean Architecture Section -->
+            <section id="arquitectura" class="section">
+                <div class="section-head">
+                    <span class="section-tag">Ingeniería de Software</span>
+                    <h2 class="section-heading">Arquitectura Limpia en Capas</h2>
+                    <p class="section-subtext">Separación estricta de responsabilidades, alta cohesión y bajo acoplamiento para facilitar el mantenimiento y la extensibilidad.</p>
+                </div>
+
+                <div class="arch-card">
+                    <div class="arch-flow">
+                        <div class="arch-layer">
+                            <div class="arch-layer-num">CAPA 01</div>
+                            <div class="arch-layer-title">Presentación (GUI)</div>
+                            <div class="arch-layer-desc">CustomTkinter, navegación modular, temas claro/oscuro y soporte de alta resolución.</div>
+                        </div>
+
+                        <div class="arch-layer">
+                            <div class="arch-layer-num">CAPA 02</div>
+                            <div class="arch-layer-title">Servicios</div>
+                            <div class="arch-layer-desc">Lógica de negocio pura: cálculos salariales, validaciones y orquestación de procesos.</div>
+                        </div>
+
+                        <div class="arch-layer">
+                            <div class="arch-layer-num">CAPA 03</div>
+                            <div class="arch-layer-title">Repositorios</div>
+                            <div class="arch-layer-desc">Abstracción de acceso a datos mediante el patrón Repository independiente del motor.</div>
+                        </div>
+
+                        <div class="arch-layer">
+                            <div class="arch-layer-num">CAPA 04</div>
+                            <div class="arch-layer-title">Modelos ORM</div>
+                            <div class="arch-layer-desc">Entidades relacionales declarativas con SQLAlchemy, tipos estrictos y relaciones.</div>
+                        </div>
+
+                        <div class="arch-layer">
+                            <div class="arch-layer-num">CAPA 05</div>
+                            <div class="arch-layer-title">Persistencia</div>
+                            <div class="arch-layer-desc">SQLite con transacciones ACID, registro de auditoría y respaldos automáticos.</div>
+                        </div>
+                    </div>
+
+                    <div class="tech-pills">
+                        <span class="tech-pill">Python 3.15.2</span>
+                        <span class="tech-pill">CustomTkinter 6.0</span>
+                        <span class="tech-pill">SQLAlchemy 2.0</span>
+                        <span class="tech-pill">SQLite 3</span>
+                        <span class="tech-pill">ReportLab (PDF)</span>
+                        <span class="tech-pill">Plantillas Markdown → PDF</span>
+                        <span class="tech-pill">openpyxl (Excel)</span>
+                        <span class="tech-pill">Kotlin · Compose · Room · Hilt</span>
+                        <span class="tech-pill">Nodo HTTP con SQLite en WAL</span>
+                        <span class="tech-pill">pytest · suite automatizada</span>
+                        <span class="tech-pill">PBKDF2 SHA-256</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Platforms Section -->
+            <section id="plataformas" class="section">
+                <div class="section-head">
+                    <span class="section-tag">Tres frentes, una misma verdad</span>
+                    <h2 class="section-heading">Escritorio, Nodo Central y Teléfono</h2>
+                    <p class="section-subtext">Los datos se escriben siempre en local y viajan al nodo del colegio con el mismo protocolo, de modo que el puesto de secretaría y el teléfono del directivo ven la misma información aunque la red falle.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">🖥️</div>
+                        <h3 class="feature-h3">Puesto de escritorio</h3>
+                        <p class="feature-p">Python, CustomTkinter y SQLite local: nueve módulos con control de acceso por rol, nómina, expedientes y generación documental completa.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="doc-tecnica">Ver arquitectura del puesto →</button>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">🔗</div>
+                        <h3 class="feature-h3">Nodo central</h3>
+                        <p class="feature-p">Servicio HTTP de la biblioteca estándar sobre SQLite en modo WAL, con token hasheado, límite de peticiones, TLS opcional y secuencia autoritativa de operaciones.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="doc-tecnica">Ver protocolo de sincronización →</button>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon-wrap">📲</div>
+                        <h3 class="feature-h3">SDEP Móvil</h3>
+                        <p class="feature-p">Cliente Android offline-first: ingreso con contraseña o biometría, constancias generadas en el propio teléfono y cola de salida que se vacía al recuperar la red.</p>
+                        <button class="feature-link open-doc-trigger" data-doc="readme">Ver SDEP Móvil en detalle →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Centralized Catalog Section -->
+            <section id="catalogo" class="section">
+                <div class="section-head">
+                    <span class="section-tag">Corpus Centralizado</span>
+                    <h2 class="section-heading">Documentación Centralizada</h2>
+                    <p class="section-subtext">Un mismo visor reúne la normativa, los manuales de uso y la tesis en un formato coherente, listo para leerse sin cambiar de contexto.</p>
+                </div>
+
+                <div class="catalog-controls">
+                    <div class="catalog-tabs" id="catalog-tabs" role="tablist" aria-label="Filtrar catálogo">
+                        <!-- Las pestañas y sus recuentos se generan desde docs_data.js -->
+                    </div>
+
+                    <div class="catalog-search-wrap">
+                        <span class="catalog-search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" id="catalog-filter-input" class="catalog-search-input" placeholder="Buscar título o tema..." autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Dynamic Documents Grid (populated by JS / fallback rendered) -->
+                <div class="docs-grid" id="docs-grid">
+                    <!-- Javascript populates cards here from SDEP_DOCS_DATA -->
+                </div>
+            </section>
+
+            <!-- Academic Reports Section -->
+            <section id="informes" class="section">
+                <div class="section-head">
+                    <span class="section-tag">Trabajos Académicos</span>
+                    <h2 class="section-heading">Informes Académicos</h2>
+                    <p class="section-subtext">Cuatro informes independientes de la carrera de Informática, escritos en Markdown con estructura de publicación: resumen, marco teórico contrastado, desarrollo con tablas, discusión con limitaciones y referencias en APA 7.</p>
+                </div>
+
+                <div class="docs-grid">
+                    <div class="doc-card">
+                        <div class="doc-card-top">
+                            <span class="doc-card-badge">Contabilidad</span>
+                            <span class="doc-card-readtime">⏱️ ~18 min</span>
+                        </div>
+                        <h3 class="doc-card-title">📊 Principios, cuentas y registro contable</h3>
+                        <p class="doc-card-desc">Principios y tipos de cuentas, libros contables, IVA, ISLR e interés, con asientos de ejemplo, conciliación fiscal y cálculos resueltos.</p>
+                        <div class="doc-card-actions">
+                            <a class="doc-card-btn" href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/01_contabilidad.md" target="_blank" rel="noopener noreferrer">
+                                <span>Abrir informe</span>
+                                <span>→</span>
+                            </a>
+                            <a class="doc-card-ghlink" href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/README.md" target="_blank" rel="noopener noreferrer" title="Índice de los cuatro informes">Índice ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="doc-card">
+                        <div class="doc-card-top">
+                            <span class="doc-card-badge">Socio Crítico</span>
+                            <span class="doc-card-readtime">⏱️ ~16 min</span>
+                        </div>
+                        <h3 class="doc-card-title">🏘️ Transformación comunitaria y gestión</h3>
+                        <p class="doc-card-desc">Escuelas administrativas contrastadas, calidad de los servicios y sus modelos de medición: SERVQUAL, SERVPERF y Kano.</p>
+                        <div class="doc-card-actions">
+                            <a class="doc-card-btn" href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/02_socio_critico.md" target="_blank" rel="noopener noreferrer">
+                                <span>Abrir informe</span>
+                                <span>→</span>
+                            </a>
+                            <a class="doc-card-ghlink" href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/README.md" target="_blank" rel="noopener noreferrer" title="Índice de los cuatro informes">Índice ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="doc-card">
+                        <div class="doc-card-top">
+                            <span class="doc-card-badge">Proyecto</span>
+                            <span class="doc-card-readtime">⏱️ ~14 min</span>
+                        </div>
+                        <h3 class="doc-card-title">🧭 Informe de investigación y proyecto</h3>
+                        <p class="doc-card-desc">Reseña institucional, objetivos, matriz de coherencia, herramientas, diseño comparado y cronograma de ejecución.</p>
+                        <div class="doc-card-actions">
+                            <a class="doc-card-btn" href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/03_proyecto.md" target="_blank" rel="noopener noreferrer">
+                                <span>Abrir informe</span>
+                                <span>→</span>
+                            </a>
+                            <a class="doc-card-ghlink" href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/README.md" target="_blank" rel="noopener noreferrer" title="Índice de los cuatro informes">Índice ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="doc-card">
+                        <div class="doc-card-top">
+                            <span class="doc-card-badge">Redes</span>
+                            <span class="doc-card-readtime">⏱️ ~17 min</span>
+                        </div>
+                        <h3 class="doc-card-title">🌐 Diseño de red para el aula</h3>
+                        <p class="doc-card-desc">Topologías comparadas, VLAN, direccionamiento, WPA3-Enterprise con RADIUS, seguridad y plan de pruebas.</p>
+                        <div class="doc-card-actions">
+                            <a class="doc-card-btn" href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/04_redes_aula.md" target="_blank" rel="noopener noreferrer">
+                                <span>Abrir informe</span>
+                                <span>→</span>
+                            </a>
+                            <a class="doc-card-ghlink" href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/README.md" target="_blank" rel="noopener noreferrer" title="Índice de los cuatro informes">Índice ↗</a>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="section-subtext" style="margin-top: 1.5rem; font-size: 0.9rem;">
+                    Los informes se enlazan a su archivo Markdown en el repositorio para no duplicar su texto dentro del lector; el corpus de la tesis y la documentación técnica se sigue leyendo integrado en esta misma página.
+                </p>
+            </section>
+
+            <!-- Quickstart Section -->
+            <section id="quickstart" class="section">
+                <div class="section-head">
+                    <span class="section-tag">Despliegue y Ejecución</span>
+                    <h2 class="section-heading">Inicio Rápido</h2>
+                    <p class="section-subtext">Configura el entorno de desarrollo, ejecuta la suite de pruebas y lanza la aplicación.</p>
+                </div>
+
+                <div class="code-block-wrapper">
+                    <div class="code-block-header">
+                        <span class="code-lang-label">bash (comandos de inicio)</span>
+                        <button class="code-btn-copy" id="copy-quickstart-btn">
+                            <span>📋</span> Copiar comandos
+                        </button>
+                    </div>
+                    <pre><code class="language-bash" id="quickstart-text"># 1. Clonar el repositorio
+git clone https://github.com/LiebeBlack/SDEP_CPP5.git
+cd SDEP_CPP5
+
+# 2. Crear y activar entorno virtual Python 3.15.2
+python -m venv venv
+# Windows:
+venv\Scripts\activate
+# Linux/macOS:
+# source venv/bin/activate
+
+# 3. Instalar requerimientos y dependencias de desarrollo
+pip install -r requirements.txt
+pip install -e ".[dev]"   # pytest y herramientas de calidad
+
+# 4. Ejecutar la suite de pruebas
+pytest -v
+
+# 5. Lanzar la aplicación
+python src/main.py</code></pre>
+                </div>
+
+                <form class="url-loader" id="gh-url-form" autocomplete="off">
+                    <div class="url-loader-head">
+                        <span class="url-loader-icon" aria-hidden="true">🔗</span>
+                        <div>
+                            <h3 class="url-loader-title">Abrir un Markdown por URL</h3>
+                            <p class="url-loader-desc">Pega la dirección de un archivo del repositorio oficial. Si el documento ya forma parte del corpus, se abre al instante y sin conexión; si no, se descarga su versión en vivo de GitHub.</p>
+                        </div>
+                    </div>
+                    <div class="url-loader-row">
+                        <input class="gh-url-input" id="gh-url-input" type="url" required
+                               placeholder="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/GUIA_USUARIO.md">
+                        <button class="gh-url-submit" type="submit">Abrir documento</button>
+                    </div>
+                    <div class="github-chips">
+                        <button class="github-chip" type="button" data-url="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/README.md">README</button>
+                        <button class="github-chip" type="button" data-url="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/DOCUMENTACION_TECNICA.md">Documentación técnica</button>
+                        <button class="github-chip" type="button" data-url="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/GUIA_USUARIO.md">Guía de usuario</button>
+                        <button class="github-chip" type="button" data-url="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/NOTAS_DESARROLLO.md">Notas de desarrollo</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- ======================================================================
+         IN-WEB MARKDOWN READER (Full Experience)
+         ====================================================================== -->
+    <div id="reader-view" role="dialog" aria-label="Visor de Documentos" aria-modal="true">
+        <!-- Top Navbar of Reader -->
+        <div class="reader-navbar">
+            <div class="reader-nav-left">
+                <button class="reader-back-btn" id="reader-close-btn" title="Volver a la página principal">
+                    <span>←</span>
+                    <span>Volver al Portal</span>
+                </button>
+                <div class="reader-breadcrumbs" id="reader-breadcrumbs">
+                    <span>SDEP</span>
+                    <span class="sep">/</span>
+                    <span id="breadcrumb-category">Tesis</span>
+                    <span class="sep">/</span>
+                    <span class="current" id="breadcrumb-title">Documento</span>
+                </div>
+            </div>
+
+            <div class="reader-nav-right">
+                <span id="reader-sync-badge" class="sync-badge local" title="Origen del contenido">
+                    <span class="sync-dot"></span>
+                    <span id="reader-sync-text">Corpus local</span>
+                </span>
+                <button class="icon-btn" id="reader-load-url-btn" title="Cargar archivo Markdown desde URL de GitHub">
+                    <span>🔗</span>
+                </button>
+                <button class="icon-btn" id="reader-search-btn" title="Buscar en documentos (Ctrl+K)">
+                    <span>🔍</span>
+                </button>
+                <button class="icon-btn" id="reader-copy-md-btn" title="Copiar Markdown sin procesar">
+                    <span>📋</span>
+                </button>
+                <button class="icon-btn" id="reader-print-btn" title="Imprimir o exportar a PDF">
+                    <span>🖨️</span>
+                </button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="icon-btn" id="reader-gh-link" title="Ver archivo fuente en GitHub">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                </a>
+                <button class="icon-btn theme-toggle-btn" id="reader-theme-toggle" title="Cambiar tema">
+                    <span class="theme-icon">◐</span>
+                </button>
+            </div>
+
+            <!-- Reading Progress Bar -->
+            <div class="reading-progress-bar" id="reader-progress-bar"></div>
+        </div>
+
+        <!-- Reader Container (Sidebar + Article + TOC) -->
+        <div class="reader-container">
+            <!-- Left Sidebar: Document Tree -->
+            <aside class="reader-sidebar" id="reader-sidebar">
+                <div class="reader-sidebar-search">
+                    <span class="sidebar-search-icon">🔍</span>
+                    <input type="text" id="reader-sidebar-filter" class="sidebar-search-input" placeholder="Filtrar temas..." autocomplete="off">
+                </div>
+                <div class="reader-sidebar-nav" id="reader-sidebar-nav">
+                    <!-- Populated by JS with categories and document items -->
+                </div>
+            </aside>
+
+            <!-- Center: Rendered Markdown Content -->
+            <main class="reader-main" id="reader-scroll-container">
+                <article class="reader-article">
+                    <!-- Article Meta Header -->
+                    <div class="article-meta-header">
+                        <div class="article-tags-row">
+                            <span class="article-category-badge" id="article-badge">Tesis Académica</span>
+                            <span class="article-stat-pill" id="article-readtime">⏱️ 10 min de lectura</span>
+                            <span class="article-stat-pill" id="article-words">1,500 palabras</span>
+                        </div>
+                        <h1 class="article-main-title" id="article-title">Título del Documento</h1>
+                        <p class="article-subtitle" id="article-subtitle">Resumen o descripción del documento.</p>
+                    </div>
+
+                    <!-- Markdown Content Rendered Target -->
+                    <div class="markdown-body" id="markdown-render-target">
+                        <!-- Rendered HTML will be injected here -->
+                    </div>
+
+                    <!-- Prev / Next Navigation Footer -->
+                    <div class="article-nav-footer">
+                        <button class="nav-card prev" id="nav-prev-btn">
+                            <span class="nav-card-sub">← Documento Anterior</span>
+                            <span class="nav-card-title" id="nav-prev-title">Capítulo anterior</span>
+                        </button>
+                        <button class="nav-card next" id="nav-next-btn">
+                            <span class="nav-card-sub">Siguiente Documento →</span>
+                            <span class="nav-card-title" id="nav-next-title">Siguiente capítulo</span>
+                        </button>
+                    </div>
+                </article>
+            </main>
+
+            <!-- Right Sidebar: Dynamic Table of Contents (TOC) -->
+            <aside class="reader-toc-sidebar" id="reader-toc">
+                <div class="toc-title">En esta página</div>
+                <ul class="toc-list" id="toc-list">
+                    <!-- Dynamic H2/H3 anchors injected here -->
+                </ul>
+            </aside>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         COMMAND PALETTE / MODAL SEARCH (Ctrl + K)
+         ====================================================================== -->
+    <div class="palette-overlay" id="palette-overlay" role="dialog" aria-modal="true" aria-label="Paleta de búsqueda (Ctrl+K)">
+        <div class="palette-box">
+            <div class="palette-input-wrap">
+                <span class="palette-icon">🔍</span>
+                <input type="text" id="palette-input" class="palette-input" placeholder="Buscar en todos los documentos (ej: nómina, sqlite, metodología)..." autocomplete="off">
+            </div>
+
+            <div class="palette-results" id="palette-results">
+                <!-- Results populated live -->
+            </div>
+
+            <div class="palette-footer">
+                <div class="palette-shortcuts">
+                    <span><kbd class="kbd-shortcut">↑</kbd> <kbd class="kbd-shortcut">↓</kbd> Navegar</span>
+                    <span><kbd class="kbd-shortcut">↵</kbd> Seleccionar</span>
+                    <span><kbd class="kbd-shortcut">ESC</kbd> Cerrar</span>
+                </div>
+                <span>Buscador — Sistema de Gestión de Personal</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         TOAST FEEDBACK MESSAGE
+         ====================================================================== -->
+    <div class="toast-msg" id="toast-msg" role="status">Enlace copiado al portapapeles</div>
+
+    <!-- ======================================================================
+         GLOBAL FOOTER
+         ====================================================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand">
+                        <span class="brand-icon">◆</span>
+                        <span class="brand-name brand-name-full">Sistema de Gestión de Personal</span>
+                        <span class="brand-name brand-name-short">SDEP</span>
+                    </div>
+                    <p>
+                        Sistema de Gestión de Personal y Nómina para instituciones educativas, desarrollado por LiebeBlack Systems con Python, SQLAlchemy y CustomTkinter bajo principios de arquitectura modular y código abierto.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="footer-col-title">Tesis Académica</div>
+                    <ul class="footer-links">
+                        <li><a href="#doc=tesis-indice-general" class="open-doc-trigger" data-doc="tesis-indice-general">Índice General</a></li>
+                        <li><a href="#doc=tesis-proyecto-social" class="open-doc-trigger" data-doc="tesis-proyecto-social">Proyecto Social</a></li>
+                        <li><a href="#doc=tesis-anteproyecto" class="open-doc-trigger" data-doc="tesis-anteproyecto">Anteproyecto de Tesis</a></li>
+                        <li><a href="#doc=tesis-documento-01" class="open-doc-trigger" data-doc="tesis-documento-01">Documento 01: Introducción</a></li>
+                        <li><a href="#doc=tesis-documento-02" class="open-doc-trigger" data-doc="tesis-documento-02">Documento 02: Marco Teórico</a></li>
+                        <li><a href="#doc=tesis-documento-03" class="open-doc-trigger" data-doc="tesis-documento-03">Documento 03: Diseño y Arquitectura</a></li>
+                        <li><a href="#doc=tesis-capitulo-4" class="open-doc-trigger" data-doc="tesis-capitulo-4">Capítulo IV: Resultados</a></li>
+                        <li><a href="#doc=tesis-capitulo-5" class="open-doc-trigger" data-doc="tesis-capitulo-5">Capítulo V: Conclusiones</a></li>
+                        <li><a href="#doc=tesis-bibliografia-anexos" class="open-doc-trigger" data-doc="tesis-bibliografia-anexos">Bibliografía y Anexos</a></li>
+                        <li><a href="#doc=tesis-resumen-investigacion" class="open-doc-trigger" data-doc="tesis-resumen-investigacion">Resumen de la Investigación</a></li>
+                        <li><a href="#doc=tesis-registro-control" class="open-doc-trigger" data-doc="tesis-registro-control">Registro de Control Documental</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-col-title">Documentación</div>
+                    <ul class="footer-links">
+                        <li><a href="#doc=readme" class="open-doc-trigger" data-doc="readme">README Principal</a></li>
+                        <li><a href="#doc=doc-tecnica" class="open-doc-trigger" data-doc="doc-tecnica">Documentación Técnica</a></li>
+                        <li><a href="#doc=guia-usuario" class="open-doc-trigger" data-doc="guia-usuario">Guía de Usuario</a></li>
+                        <li><a href="#doc=estructura-proyecto" class="open-doc-trigger" data-doc="estructura-proyecto">Estructura del Proyecto</a></li>
+                        <li><a href="#doc=notas-desarrollo" class="open-doc-trigger" data-doc="notas-desarrollo">Notas de Desarrollo</a></li>
+                        <li><a href="#doc=contributing" class="open-doc-trigger" data-doc="contributing">Guía de Contribución</a></li>
+                        <li><a href="#doc=quickstart-cicd" class="open-doc-trigger" data-doc="quickstart-cicd">Quickstart CI/CD</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-col-title">Informes Académicos</div>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/01_contabilidad.md" target="_blank" rel="noopener noreferrer">Contabilidad ↗</a></li>
+                        <li><a href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/02_socio_critico.md" target="_blank" rel="noopener noreferrer">Socio Crítico ↗</a></li>
+                        <li><a href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/03_proyecto.md" target="_blank" rel="noopener noreferrer">Proyecto ↗</a></li>
+                        <li><a href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/04_redes_aula.md" target="_blank" rel="noopener noreferrer">Redes de Computadoras ↗</a></li>
+                        <li><a href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/informes_academicos/README.md" target="_blank" rel="noopener noreferrer">Índice y criterios de revisión ↗</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-col-title">Proyecto & Código</div>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/LiebeBlack/SDEP_CPP5" target="_blank" rel="noopener noreferrer">Repositorio GitHub ↗</a></li>
+                        <li><a href="https://github.com/LiebeBlack/SDEP_CPP5/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT ↗</a></li>
+                        <li><a href="https://github.com/LiebeBlack/SDEP_CPP5/releases" target="_blank" rel="noopener noreferrer">Versiones y Releases ↗</a></li>
+                        <li><a href="https://github.com/LiebeBlack/SDEP_CPP5/issues" target="_blank" rel="noopener noreferrer">Reportar un Error ↗</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 LiebeBlack Systems • Sistema de Gestión de Personal y Nómina</div>
+                <div>Licencia de Código Abierto • Python 3.15.2</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         SCRIPTS: Vendor Markdown + Prism Highlighter + Data Bundle + App Logic
+         ====================================================================== -->
+    <!-- Local vendor scripts: no CDN, works offline via file:// -->
+    <script src="vendor/marked.min.js" defer></script>
+    <script src="vendor/prism.min.js" defer></script>
+    <script src="vendor/prism-python.min.js" defer></script>
+    <script src="vendor/prism-bash.min.js" defer></script>
+    <script src="vendor/prism-sql.min.js" defer></script>
+    <script src="vendor/prism-json.min.js" defer></script>
+    <script src="vendor/prism-markdown.min.js" defer></script>
+
+    <!-- Centralized Document Corpus Data Bundle -->
+    <script src="docs_data.js?v=ce73253b" defer></script>
+
+    <!-- Application Controller -->
+    <script src="script.js?v=51bb67ae" defer></script>
+</body>
+</html>
